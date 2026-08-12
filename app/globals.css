@@ -1,26 +1,201 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ============================================================
+   GAON KI SHAAM — Global Styles & Design System
+   ============================================================ */
 
+/* Yatra One — Hindi title & shayari font, loaded via Google Fonts above */
+/* Google Fonts — Playfair Display + Inter loaded via layout.tsx <link> tags */
+
+/* --- Tailwind v4 @theme tokens --- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand Colors */
+  --color-accent:      hsl(38 85% 55%);   /* warm amber / chai gold */
+  --color-accent-soft: hsl(28 70% 50%);   /* muted orange */
+  --color-warm:        hsl(15 60% 45%);   /* terracotta */
+  --color-cream:       hsl(42 60% 90%);   /* warm cream */
+  --color-shadow:      hsl(60 15% 15%);   /* deep olive / charcoal */
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-ui:      "Inter", system-ui, sans-serif;
+  --font-yatra:   "Yatra One", serif;
+
+  /* Spacing */
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top:    env(safe-area-inset-top, 0px);
+  --safe-left:   env(safe-area-inset-left, 0px);
+  --safe-right:  env(safe-area-inset-right, 0px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --- CSS Custom Properties --- */
+:root {
+  --accent:      hsl(38 85% 55%);
+  --accent-soft: hsl(28 70% 50%);
+  --warm:        hsl(15 60% 45%);
+  --cream:       hsl(42 60% 90%);
+  --shadow-col:  hsl(60 15% 12%);
+  --glass:       rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: rgba(255, 255, 255, 0.18);
+
+  --player-glass-bg: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.055) 100%
+  );
+
+  --accent-glow: rgba(212, 145, 50, 0.35);
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  /* Prevent text size adjustment on iOS orientation change */
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #1a140a; /* warm near-black fallback while artwork loads */
+  color: #f5efe8;
+  overflow: hidden; /* prevent scrolling — full-viewport experience */
+  overscroll-behavior: none;
+}
+
+/* --- Animations --- */
+
+@keyframes spin-vinyl {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes blink-colon {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer-highlight {
+  0%   { opacity: 0.15; }
+  50%  { opacity: 0.3; }
+  100% { opacity: 0.15; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 4px 18px -4px var(--accent-glow), 0 0 0 1px rgba(255,255,255,0.2); }
+  50% { box-shadow: 0 4px 24px -2px var(--accent-glow), 0 0 0 1px rgba(255,255,255,0.35); }
+}
+
+/* Background artwork crossfade transition */
+@keyframes bg-fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* --- Utility Classes --- */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-yatra {
+  font-family: var(--font-yatra);
+}
+
+/* Tabular number alignment for clock/time */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Glass morphism base */
+.glass-pill {
+  background: var(--player-glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(40px) saturate(1.7);
+  -webkit-backdrop-filter: blur(40px) saturate(1.7);
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.9),
+    0 8px 24px -4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Vinyl rotation */
+.vinyl-spinning {
+  animation: spin-vinyl 8s linear infinite;
+  animation-play-state: running;
+}
+
+.vinyl-paused {
+  animation: spin-vinyl 8s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Blinking colon */
+.colon-blink {
+  animation: blink-colon 1s step-end infinite;
+}
+
+/* Live dot pulse */
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* Seek bar */
+.seek-thumb-hidden::-webkit-slider-thumb { display: none; }
+.seek-thumb-hidden::-moz-range-thumb { display: none; }
+
+/* Smooth track info transitions */
+.track-info-fade {
+  animation: fade-in 0.35s ease forwards;
+}
+
+/* Touch action for seek bar */
+.touch-none-seek {
+  touch-action: none;
+}
+
+/* Scrollbar hiding for mobile overflow */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Safe area padding utilities */
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* Background crossfade — applied when artwork changes */
+.bg-layer-enter {
+  animation: bg-fadein 1s ease forwards;
 }
